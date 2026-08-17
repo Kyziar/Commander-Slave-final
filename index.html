@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://cards.scryfall.io https://svgs.scryfall.io; connect-src https://api.scryfall.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Commander Slave</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <div class="brand"><div class="brand-title">COMMANDER SLAVE</div><div class="brand-sub">Commander Assistant</div></div>
+  <button class="icon-btn" id="moreBtn" aria-label="Plus">⋮</button>
+</header>
+
+<main>
+  <section class="top-strip">
+    <div class="stat"><span>TOUR</span><strong id="turnNo">1</strong></div>
+    <div class="stat"><span>JOUEUR</span><strong>Moi</strong></div>
+    <div class="stat grave-stat">
+      <span>GRAVEYARD</span>
+      <div class="grave-inline">
+        <button class="grave-mini-btn" id="graveMinus" aria-label="Remove graveyard card">−</button>
+        <strong id="graveyardCount">0</strong>
+        <button class="grave-mini-btn" id="gravePlus" aria-label="Add graveyard card">+</button>
+        <button class="grave-reset-btn" id="graveReset">RESET</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-grid top-tools">
+    <button class="tool-card" data-scroll="battlefieldSection"><span class="tool-icon battlefield-icon">⚔</span><span>BATTLEFIELD</span></button>
+    <button class="tool-card" data-scroll="tokensSection"><span class="tool-icon tokens-icon">✦</span><span>TOKENS</span></button>
+    <button class="tool-card" data-scroll="commanderSection"><span class="tool-icon commander-icon">⚔</span><span>COMMANDER DAMAGE</span></button>
+  </section>
+
+  <section class="section-head mana-head"><h2>💧 MANA POOL</h2><button class="text-btn" id="colorIdentityBtn">COLOR IDENTITY</button></section>
+  <section class="mana-grid" id="manaGrid"></section>
+
+  <section class="turn-actions">
+    <button class="primary-btn" id="upkeepBtn">☀ UPKEEP — REFRESH MANA</button>
+    <button class="secondary-btn" id="undoBtn">↶ UNDO</button>
+    <button class="secondary-btn" id="redoBtn">↷ REDO</button>
+    
+    <button class="secondary-btn" id="historyBtn">☷ HISTORY</button>
+  </section>
+
+  <section class="module" id="tokensSection">
+    <div class="module-head"><div><span class="module-icon">✦</span><h2>TOKENS &amp; COUNTERS</h2></div><button class="text-btn" id="addTokenBtn">+ TOKEN</button></div>
+    <div class="token-grid" id="tokenGrid"></div>
+  </section>
+
+  <section class="module" id="battlefieldSection">
+    <div class="module-head"><div><span class="module-icon">⚔</span><h2>BATTLEFIELD</h2></div><button class="text-btn" id="addBattlefieldBtn">+ CARD</button></div>
+    <div class="battlefield-grid" id="battlefieldGrid"></div>
+  </section>
+
+  <section class="module" id="commanderSection">
+    <div class="module-head"><div><span class="module-icon">⚔</span><h2>COMMANDER DAMAGE</h2></div><button class="text-btn" id="addOpponentBtn">+ PLAYER</button></div>
+    <div id="commanderDamageList"></div>
+  </section>
+
+  <section class="bottom-actions">
+    <button class="big-action" id="newGameBtn">＋ NEW GAME</button>
+    <button class="big-action" id="settingsBtn">⚙ SETTINGS</button>
+  </section>
+</main>
+
+<!-- Modals -->
+<div class="modal hidden" id="identityModal"><div class="modal-card"><div class="modal-head"><h3>COLOR IDENTITY</h3><button class="close-btn">×</button></div><div id="identityChecks" class="checks"></div><button class="primary-btn full" id="saveIdentityBtn">APPLY</button></div></div>
+
+<div class="modal hidden" id="landModal"><div class="modal-card"><div class="modal-head"><h3 id="landModalTitle">LAND TYPE</h3><button class="close-btn">×</button></div><div class="land-options" id="landOptions"></div></div></div>
+
+<div class="modal hidden" id="cardModal"><div class="modal-card wide"><div class="modal-head"><h3>ADD MANA STAPLE</h3><button class="close-btn">×</button></div><div class="staple-grid" id="stapleGrid"></div><div class="custom-card"><input id="customCardName" placeholder="Search another card on Scryfall"><button class="primary-btn" id="customCardBtn">SEARCH</button></div></div></div>
+
+<div class="modal hidden" id="tokenModal"><div class="modal-card"><div class="modal-head"><h3>ADD TOKEN / COUNTER</h3><button class="close-btn">×</button></div><div class="token-choice-grid" id="tokenChoices"></div><div class="custom-card"><input id="customTokenName" placeholder="Custom token / counter"><button class="primary-btn" id="customTokenBtn">ADD</button></div></div></div>
+
+<div class="modal hidden" id="opponentModal"><div class="modal-card"><div class="modal-head"><h3>COMMANDER DAMAGE</h3><button class="close-btn">×</button></div><form id="opponentForm"><input id="opponentName" required placeholder="Opponent name"><button class="primary-btn full">ADD PLAYER</button></form></div></div>
+
+<div class="modal hidden" id="historyModal"><div class="modal-card wide"><div class="modal-head"><h3>HISTORY</h3><button class="close-btn">×</button></div><div id="historyContent"></div></div></div>
+
+<div class="modal hidden" id="settingsModal"><div class="modal-card"><div class="modal-head"><h3>SETTINGS</h3><button class="close-btn">×</button></div><label class="setting-row"><span>Auto untap at new turn</span><input type="checkbox" id="autoUntap" checked></label><button class="secondary-btn full" id="clearSavedBtn">CLEAR SAVED GAME</button></div></div>
+
+<div class="toast hidden" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
